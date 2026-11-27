@@ -1,73 +1,71 @@
 # Dataprius MCP
 
-> Conecta Claude (y otros asistentes de IA compatibles con MCP) a tus archivos de [Dataprius](https://dataprius.com): explora carpetas, lee documentos, sube archivos y mantén todo ordenado desde la conversación.
+> Accede a tus carpetas y archivos de Dataprius: busca, lee, sube y organiza documentos de tu empresa desde la conversación.
 
-**URL del servidor:** `https://mcp.dataprius.com/mcp` (servidor MCP remoto, Streamable HTTP)
+**URL del servidor:** `https://mcp.dataprius.com/mcp` (servidor MCP remoto)
 **Autenticación:** OAuth 2.1, con tus API keys de Dataprius (Client Id y Secret Key)
 
 English version: [README.md](README.md)
 
-## Qué puedes hacer
+Dataprius es un almacenamiento de archivos en la nube para empresas. Este conector permite que el asistente trabaje con los archivos de tu cuenta de Dataprius en tu nombre: explorar la estructura de carpetas, encontrar una carpeta por su ruta, leer el contenido de documentos de texto e imágenes, subir archivos nuevos y mantener todo ordenado creando, renombrando o eliminando carpetas y archivos.
 
-- **Explorar:** ver el contenido completo de una carpeta (subcarpetas y archivos), por ID o por ruta.
+Las operaciones de eliminación están marcadas como destructivas, así que el asistente pide confirmación antes de borrar nada. Al subir un archivo con el mismo nombre que uno existente, Dataprius conserva una copia de seguridad de la versión anterior. Lo que se elimina va a la papelera de Dataprius; no se borra de forma permanente.
+
+## Funciones
+
+- **Explorar:** ver el contenido completo de una carpeta (subcarpetas y archivos) por ID o por ruta.
 - **Leer:** descargar archivos de texto (txt, csv, json, md, código…) e imágenes para que el asistente los lea o los resuma.
 - **Subir:** crear archivos nuevos en cualquier carpeta, creando la ruta si no existe.
 - **Organizar:** crear, renombrar y eliminar carpetas y archivos.
 
-## Requisitos
+## Cómo conectarlo
 
-Una cuenta de Dataprius y sus API keys (Client Id y Secret Key). Cualquier usuario de la cuenta (administrador o compañero) puede solicitarlas desde la aplicación Dataprius. Más información en [Obtener API Keys](https://dataprius.com/api-desarrolladores.html).
+1. Añade el conector Dataprius desde el directorio, o como conector personalizado con la URL `https://mcp.dataprius.com/mcp`.
+   (En Claude: **Plugins** → **Añadir conector personalizado**.)
+2. Se abrirá la página de Dataprius: introduce el Client Id y la Secret Key de tu cuenta y pulsa **Autorizar**.
+3. Vuelves a la conversación con el conector activo.
 
-## Conectarlo a Claude
+En otros clientes MCP, añade un servidor remoto con la misma URL; el cliente inicia el flujo OAuth.
 
-1. En Claude, abre **Plugins** (Conectores) y elige **Añadir conector personalizado**.
-2. Introduce la URL del servidor: `https://mcp.dataprius.com/mcp`
-3. Se abre una página de Dataprius: introduce tu **Client Id** y tu **Secret Key** y pulsa **Autorizar**.
-4. Vuelves a la conversación con el conector activo.
+## Autenticación
 
-En otros clientes MCP, añade un servidor remoto con la misma URL; el cliente iniciará el flujo OAuth.
+OAuth 2.1. Necesitas una cuenta de Dataprius y sus API keys (Client Id y Secret Key), que se obtienen en Dataprius Desktop. Más información en [Obtener API Keys](https://dataprius.com/api-desarrolladores.html).
 
 ## Herramientas
 
-| Herramienta | Qué hace |
-|---|---|
-| `browse_folder` | Muestra subcarpetas y archivos de una carpeta (raíz o por ruta). Mejor punto de partida. |
-| `list_folders` | Lista las subcarpetas de una carpeta. |
-| `list_files` | Lista los archivos de una carpeta. |
-| `find_folder_by_path` | Encuentra una carpeta por su ruta, p. ej. `Administracion/Facturas`. |
-| `get_folder_info` | Detalles de una carpeta. |
-| `get_file_info` | Detalles de un archivo. |
-| `download_file` | Lee un archivo: texto o imagen. |
-| `upload_file` | Sube un archivo a una carpeta. Sobrescribe si existe el mismo nombre; Dataprius guarda copia de la versión anterior. |
-| `create_folder` | Crea una carpeta dentro de otra. |
-| `create_folder_path` | Crea una ruta completa, p. ej. `Clientes/ACME/2027`. |
-| `rename_folder` | Renombra una carpeta. |
-| `rename_file` | Renombra un archivo. |
-| `delete_folder` | Elimina una carpeta (va a la papelera de Dataprius). Destructiva. |
-| `delete_file` | Elimina un archivo (va a la papelera). Destructiva. |
+El servidor expone 14 herramientas. Las de solo lectura nunca modifican nada de tu cuenta.
 
-Carpetas y archivos se identifican con IDs cortos (p. ej. `X3lXnB`); la carpeta raíz es `0`. Las rutas son relativas a la raíz y coinciden con el campo `Path` de las herramientas de listado.
+| Herramienta | Qué hace | Solo lectura | Destructiva |
+|---|---|---|---|
+| `browse_folder` | Contenido completo de una carpeta (info, subcarpetas y archivos) | Sí | No |
+| `list_folders` | Subcarpetas de una carpeta, paginado | Sí | No |
+| `list_files` | Archivos de una carpeta, paginado | Sí | No |
+| `get_folder_info` | Datos de una carpeta | Sí | No |
+| `find_folder_by_path` | Ruta → ID de carpeta | Sí | No |
+| `get_file_info` | Datos de un archivo | Sí | No |
+| `download_file` | Contenido de un archivo (texto, imagen o base64) | Sí | No |
+| `create_folder` | Crea una subcarpeta | No | No |
+| `create_folder_path` | Crea una ruta completa | No | No |
+| `rename_folder` | Renombra una carpeta | No | No |
+| `rename_file` | Renombra un archivo | No | No |
+| `upload_file` | Sube un archivo (sobrescribe si existe; se conserva copia de la versión anterior) | No | Sí |
+| `delete_folder` | Borra una carpeta y su contenido | No | Sí |
+| `delete_file` | Borra un archivo | No | Sí |
 
-## Seguridad
-
-- Las operaciones de eliminación están marcadas como destructivas: el asistente pide confirmación antes de borrar.
-- Lo eliminado va a la papelera de Dataprius; no se borra de forma permanente.
-- Al subir un archivo con un nombre existente, se conserva copia de la versión anterior.
+Carpetas y archivos se identifican con IDs cortos (p. ej. `X3lXnB`); la carpeta raíz es `0`. Las rutas son relativas a la raíz, p. ej. `Administracion/Facturas`.
 
 ## Ejemplos de uso
 
-- «¿Qué hay en mi carpeta Clientes?»
-- «Lee el archivo Presupuesto 2026.csv de la carpeta Proyectos y dime el total por departamento.»
-- «Crea la carpeta Clientes/ACME/2027 y guarda en ella un archivo acta-reunion.md con el resumen de esta conversación.»
-- «Renombra informe.txt de la carpeta Ventas a informe-final.txt.»
+1. «¿Qué hay en mi carpeta Clientes?» — El asistente muestra sus subcarpetas y archivos.
+2. «Lee el archivo Presupuesto 2026.csv de la carpeta Proyectos y dime el total por departamento.» — Busca la carpeta, descarga el archivo y calcula los totales.
+3. «Crea la carpeta Clientes/ACME/2027 y guarda en ella un archivo acta-reunion.md con el resumen de esta conversación.» — Crea la ruta completa y sube el archivo.
+4. «Renombra informe.txt de la carpeta Ventas a informe-final.txt.» — Localiza el archivo y lo renombra.
 
 ## Privacidad
 
-- El Client Id y la Secret Key se guardan cifrados (AES-256-GCM) y solo se usan para llamar a la API de Dataprius en nombre del usuario.
-- Los tokens de acceso se guardan únicamente como hash.
-- El servidor no almacena el contenido de los archivos: solo lo transmite entre Dataprius y el asistente.
-- Las conexiones caducan a los 30 días sin uso y los datos de un usuario sin conexiones se eliminan a los 90 días.
-- Política de privacidad: https://dataprius.com/aviso-legal-politica-privacidad.html
+El Client Id y la Secret Key se guardan cifrados (AES-256-GCM) y solo se usan para llamar a la API de Dataprius en nombre del usuario. Los tokens de acceso se guardan únicamente como hash. El servidor no almacena el contenido de los archivos: solo lo transmite entre Dataprius y el asistente. Las conexiones caducan a los 30 días sin uso y los datos de un usuario sin conexiones se eliminan a los 90 días.
+
+Política de privacidad: [Aviso legal y política de privacidad de Dataprius](https://dataprius.com/aviso-legal-politica-privacidad.html)
 
 ## Solución de problemas
 
@@ -86,4 +84,4 @@ Carpetas y archivos se identifican con IDs cortos (p. ej. `X3lXnB`); la carpeta 
 
 ## Soporte
 
-https://dataprius.com/contacto.html · https://dataprius.com
+[Contacto](https://dataprius.com/contacto.html) · https://dataprius.com
