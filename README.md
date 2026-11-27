@@ -1,73 +1,71 @@
 # Dataprius MCP
 
-> Connect Claude (and other MCP-compatible AI assistants) to your [Dataprius](https://dataprius.com/en/home.html) cloud files: browse folders, read documents, upload files and keep everything organized, straight from the conversation.
+> Access your Dataprius folders and files: find, read, upload and organize your company's documents right from the conversation.
 
-**Server URL:** `https://mcp.dataprius.com/mcp` (remote MCP server, Streamable HTTP)
+**Server URL:** `https://mcp.dataprius.com/mcp` (remote MCP server)
 **Authentication:** OAuth 2.1, using your Dataprius API keys (Client Id and Secret Key)
 
 Spanish version: [README.es.md](README.es.md)
 
-## What you can do
+Dataprius is cloud file storage for businesses. This connector lets the assistant work with the files in your Dataprius account on your behalf: explore the folder structure, find a folder by its path, read the content of text documents and images, upload new files and keep everything organized by creating, renaming or deleting folders and files.
 
-- **Browse:** see the full content of a folder (subfolders and files), by ID or by path.
+Delete operations are marked as destructive, so the assistant asks for confirmation before removing anything. When you upload a file with the same name as an existing one, Dataprius keeps a backup copy of the previous version. Deleted files and folders go to the Dataprius recycle bin; they are not erased permanently.
+
+## Features
+
+- **Browse:** see the full content of a folder (subfolders and files) by ID or by path.
 - **Read:** download text files (txt, csv, json, md, code...) and images so the assistant can read or summarize them.
 - **Upload:** create new files in any folder, creating the path if it does not exist.
 - **Organize:** create, rename and delete folders and files.
 
-## Requirements
+## Setup
 
-A Dataprius account and its API keys (Client Id and Secret Key). Any user of the account (administrator or colleague) can request them from the Dataprius application. See [how to get your API keys](https://dataprius.com/en/api-developers-zone-version-2-0.html).
+1. Add the Dataprius connector from the directory, or as a custom connector with the URL `https://mcp.dataprius.com/mcp`.
+   (In Claude: **Plugins** → **Add custom connector**.)
+2. The Dataprius page opens: enter your account's Client Id and Secret Key and click **Authorize**.
+3. You return to the conversation with the connector enabled.
 
-## Connect it to Claude
+For other MCP clients, add a remote server with the same URL; the client starts the OAuth flow.
 
-1. In Claude, open **Plugins** (Connectors) and choose **Add custom connector**.
-2. Enter the server URL: `https://mcp.dataprius.com/mcp`
-3. A Dataprius page opens: enter your **Client Id** and **Secret Key** and press **Authorize**.
-4. You return to the conversation with the connector active.
+## Authentication
 
-For other MCP clients, add a remote server with the same URL; the client will start the OAuth flow.
+OAuth 2.1. You need a Dataprius account and its API keys (Client Id and Secret Key), available in Dataprius Desktop. More information: [Get API Keys](https://dataprius.com/en/api-developers-zone-version-2-0.html).
 
 ## Tools
 
-| Tool | What it does |
-|---|---|
-| `browse_folder` | Shows a folder's subfolders and files (root or by path). Best starting point. |
-| `list_folders` | Lists the subfolders of a folder. |
-| `list_files` | Lists the files of a folder. |
-| `find_folder_by_path` | Finds a folder from its path, e.g. `Administration/Invoices`. |
-| `get_folder_info` | Details of a folder. |
-| `get_file_info` | Details of a file. |
-| `download_file` | Reads a file: text content or image. |
-| `upload_file` | Uploads a file to a folder. Overwrites a file with the same name; Dataprius keeps a backup of the previous version. |
-| `create_folder` | Creates a folder inside another folder. |
-| `create_folder_path` | Creates a full path, e.g. `Clients/ACME/2027`. |
-| `rename_folder` | Renames a folder. |
-| `rename_file` | Renames a file. |
-| `delete_folder` | Deletes a folder (goes to the Dataprius recycle bin). Destructive. |
-| `delete_file` | Deletes a file (goes to the recycle bin). Destructive. |
+The server exposes 14 tools. Read-only tools never change anything in your account.
 
-Folders and files are identified by short IDs (e.g. `X3lXnB`); the root folder ID is `0`. Paths are relative to the root and match the `Path` field returned by the list tools.
+| Tool | What it does | Read-only | Destructive |
+|---|---|---|---|
+| `browse_folder` | Full content of a folder (info, subfolders and files) | Yes | No |
+| `list_folders` | Subfolders of a folder, paginated | Yes | No |
+| `list_files` | Files of a folder, paginated | Yes | No |
+| `get_folder_info` | Details of a folder | Yes | No |
+| `find_folder_by_path` | Path → folder ID | Yes | No |
+| `get_file_info` | Details of a file | Yes | No |
+| `download_file` | Content of a file (text, image or base64) | Yes | No |
+| `create_folder` | Creates a subfolder | No | No |
+| `create_folder_path` | Creates a full path | No | No |
+| `rename_folder` | Renames a folder | No | No |
+| `rename_file` | Renames a file | No | No |
+| `upload_file` | Uploads a file (overwrites if it exists; the previous version is kept as a backup) | No | Yes |
+| `delete_folder` | Deletes a folder and its contents | No | Yes |
+| `delete_file` | Deletes a file | No | Yes |
 
-## Safety
+Folders and files are identified by short IDs (e.g. `X3lXnB`); the root folder ID is `0`. Paths are relative to the root, e.g. `Administration/Invoices`.
 
-- Delete tools are marked as destructive: the assistant asks for confirmation before deleting anything.
-- Deleted files and folders go to the Dataprius recycle bin; they are not erased permanently.
-- Uploading a file with an existing name keeps a backup copy of the previous version.
+## Examples
 
-## Example prompts
-
-- "What is in my Clients folder?"
-- "Read Budget 2026.csv from the Projects folder and give me the total per department."
-- "Create the folder Clients/ACME/2027 and save in it a file meeting-minutes.md with the summary of this conversation."
-- "Rename report.txt in the Sales folder to final-report.txt."
+1. "What's in my Clients folder?" — The assistant lists its subfolders and files.
+2. "Read Budget 2026.csv in the Projects folder and give me the total per department." — It finds the folder, downloads the file and calculates the totals.
+3. "Create the folder Clients/ACME/2027 and save a meeting-notes.md file in it with a summary of this conversation." — It creates the full path and uploads the file.
+4. "Rename report.txt in the Sales folder to report-final.txt." — It finds the file and renames it.
 
 ## Privacy
 
-- The Client Id and Secret Key are stored encrypted (AES-256-GCM) and only used to call the Dataprius API on the user's behalf.
-- Access tokens are stored only as a hash.
-- The server does not store file contents: it only relays them between Dataprius and the assistant.
-- Connections expire after 30 days without use, and the data of a user with no connections is deleted after 90 days.
-- Privacy policy: https://dataprius.com/en/dataprius-legal-advice.html
+The Client Id and Secret Key are stored encrypted (AES-256-GCM) and used only to call the Dataprius API on the user's behalf. Access tokens are stored only as hashes. The server does not store file content: it only passes it between Dataprius and the assistant. Connections expire after 30 days without use, and data for a user with no connections is deleted after 90 days.
+
+Privacy policy: [Dataprius legal notice and privacy policy](https://dataprius.com/en/dataprius-legal-advice.html)
 
 ## Troubleshooting
 
@@ -86,4 +84,4 @@ Folders and files are identified by short IDs (e.g. `X3lXnB`); the root folder I
 
 ## Support
 
-https://dataprius.com/en/contact.html · https://dataprius.com
+[Contact](https://dataprius.com/en/contact.html) · https://dataprius.com
