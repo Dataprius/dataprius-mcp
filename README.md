@@ -16,7 +16,7 @@ Delete operations are marked as destructive, so the assistant asks for confirmat
 - **Browse:** see the full content of a folder (subfolders and files) by ID or by path.
 - **Read:** download text files (txt, csv, json, md, code...) and images so the assistant can read or summarize them.
 - **Upload:** create new files in any folder, creating the path if it does not exist.
-- **Organize:** create, rename and delete folders and files.
+- **Organize:** create, rename, move and delete folders and files.
 
 ## Setup
 
@@ -33,7 +33,7 @@ OAuth 2.1. You need a Dataprius account and its API keys (Client Id and Secret K
 
 ## Tools
 
-The server exposes 14 tools. Read-only tools never change anything in your account.
+The server exposes 16 tools. Read-only tools never change anything in your account.
 
 | Tool | What it does | Read-only | Destructive |
 |---|---|---|---|
@@ -48,6 +48,8 @@ The server exposes 14 tools. Read-only tools never change anything in your accou
 | `create_folder_path` | Creates a full path | No | No |
 | `rename_folder` | Renames a folder | No | No |
 | `rename_file` | Renames a file | No | No |
+| `move_folder` | Moves a folder (with its contents) to another folder or to the root; folders with the same name are merged | No | Yes |
+| `move_file` | Moves a file to another folder (not to the root) | No | No |
 | `upload_file` | Uploads a file (overwrites if it exists; the previous version is kept as a backup) | No | Yes |
 | `delete_folder` | Deletes a folder and its contents | No | Yes |
 | `delete_file` | Deletes a file | No | Yes |
@@ -60,6 +62,7 @@ Folders and files are identified by short IDs (e.g. `X3lXnB`); the root folder I
 2. "Read Budget 2026.csv in the Projects folder and give me the total per department." — It finds the folder, downloads the file and calculates the totals.
 3. "Create the folder Clients/ACME/2027 and save a meeting-notes.md file in it with a summary of this conversation." — It creates the full path and uploads the file.
 4. "Rename report.txt in the Sales folder to report-final.txt." — It finds the file and renames it.
+5. "Move report-final.txt from Sales to the Archive folder." — It finds both folders and moves the file.
 
 ## Privacy
 
