@@ -16,7 +16,7 @@ Las operaciones de eliminación están marcadas como destructivas, así que el a
 - **Explorar:** ver el contenido completo de una carpeta (subcarpetas y archivos) por ID o por ruta.
 - **Leer:** descargar archivos de texto (txt, csv, json, md, código…) e imágenes para que el asistente los lea o los resuma.
 - **Subir:** crear archivos nuevos en cualquier carpeta, creando la ruta si no existe.
-- **Organizar:** crear, renombrar y eliminar carpetas y archivos.
+- **Organizar:** crear, renombrar, mover y eliminar carpetas y archivos.
 
 ## Cómo conectarlo
 
@@ -33,7 +33,7 @@ OAuth 2.1. Necesitas una cuenta de Dataprius y sus API keys (Client Id y Secret 
 
 ## Herramientas
 
-El servidor expone 14 herramientas. Las de solo lectura nunca modifican nada de tu cuenta.
+El servidor expone 16 herramientas. Las de solo lectura nunca modifican nada de tu cuenta.
 
 | Herramienta | Qué hace | Solo lectura | Destructiva |
 |---|---|---|---|
@@ -48,6 +48,8 @@ El servidor expone 14 herramientas. Las de solo lectura nunca modifican nada de 
 | `create_folder_path` | Crea una ruta completa | No | No |
 | `rename_folder` | Renombra una carpeta | No | No |
 | `rename_file` | Renombra un archivo | No | No |
+| `move_folder` | Mueve una carpeta (con su contenido) a otra carpeta o a la raíz; si hay una con el mismo nombre, se fusionan | No | Sí |
+| `move_file` | Mueve un archivo a otra carpeta (no a la raíz) | No | No |
 | `upload_file` | Sube un archivo (sobrescribe si existe; se conserva copia de la versión anterior) | No | Sí |
 | `delete_folder` | Borra una carpeta y su contenido | No | Sí |
 | `delete_file` | Borra un archivo | No | Sí |
@@ -60,6 +62,7 @@ Carpetas y archivos se identifican con IDs cortos (p. ej. `X3lXnB`); la carpeta 
 2. «Lee el archivo Presupuesto 2026.csv de la carpeta Proyectos y dime el total por departamento.» — Busca la carpeta, descarga el archivo y calcula los totales.
 3. «Crea la carpeta Clientes/ACME/2027 y guarda en ella un archivo acta-reunion.md con el resumen de esta conversación.» — Crea la ruta completa y sube el archivo.
 4. «Renombra informe.txt de la carpeta Ventas a informe-final.txt.» — Localiza el archivo y lo renombra.
+5. «Mueve informe-final.txt de Ventas a la carpeta Archivo.» — Localiza las dos carpetas y mueve el archivo.
 
 ## Privacidad
 
