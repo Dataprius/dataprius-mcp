@@ -22,12 +22,19 @@ Delete operations, and actions that change a web user or the folders a user can 
 
 ## Setup
 
-1. Add the Dataprius connector from the directory, or as a custom connector with the URL `https://mcp.dataprius.com/mcp`.
-   (In Claude: **Plugins** → **Add custom connector**.)
+Dataprius is a remote MCP server. Any MCP client that supports remote servers with OAuth can use it with this URL: `https://mcp.dataprius.com/mcp`. When you connect, the Dataprius authorization page opens and asks for your Client Id and Secret Key (see [Authentication](#authentication)).
+
+### Claude
+
+The connector is available in the [Claude connectors directory](https://claude.ai/directory/dataprius).
+
+1. Open the [Dataprius connector](https://claude.ai/directory/dataprius) and add it. Or add it as a custom connector with the URL `https://mcp.dataprius.com/mcp` (in Claude: **Plugins** → **Add custom connector**).
 2. The Dataprius page opens: enter your account's Client Id and Secret Key and click **Authorize**.
 3. You return to the conversation with the connector enabled.
 
-For other MCP clients, add a remote server with the same URL; the client starts the OAuth flow.
+### Other MCP clients
+
+Add a remote server with the URL `https://mcp.dataprius.com/mcp`; the client starts the OAuth flow and the Dataprius authorization page opens.
 
 ## Authentication
 
