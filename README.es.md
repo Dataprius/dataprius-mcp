@@ -22,12 +22,19 @@ Las operaciones de eliminación, y las acciones que modifican un usuario web o l
 
 ## Cómo conectarlo
 
-1. Añade el conector Dataprius desde el directorio, o como conector personalizado con la URL `https://mcp.dataprius.com/mcp`.
-   (En Claude: **Plugins** → **Añadir conector personalizado**.)
+Dataprius es un servidor MCP remoto. Cualquier cliente MCP que admita servidores remotos con OAuth puede usarlo con esta URL: `https://mcp.dataprius.com/mcp`. Al conectar, se abre la página de autorización de Dataprius, que pide tu Client Id y tu Secret Key (ver [Autenticación](#autenticación)).
+
+### Claude
+
+El conector está disponible en el [directorio de conectores de Claude](https://claude.ai/directory/dataprius).
+
+1. Abre el [conector de Dataprius](https://claude.ai/directory/dataprius) y añádelo. O añádelo como conector personalizado con la URL `https://mcp.dataprius.com/mcp` (en Claude: **Plugins** → **Añadir conector personalizado**).
 2. Se abrirá la página de Dataprius: introduce el Client Id y la Secret Key de tu cuenta y pulsa **Autorizar**.
 3. Vuelves a la conversación con el conector activo.
 
-En otros clientes MCP, añade un servidor remoto con la misma URL; el cliente inicia el flujo OAuth.
+### Otros clientes MCP
+
+Añade un servidor remoto con la URL `https://mcp.dataprius.com/mcp`; el cliente inicia el flujo OAuth y se abre la página de autorización de Dataprius.
 
 ## Autenticación
 
