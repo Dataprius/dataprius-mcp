@@ -1,0 +1,25 @@
+{
+  "name": "dataprius",
+  "displayName": "Dataprius",
+  "logo": "assets/logo.png",
+  "version": "1.0.0",
+  "description": "Connect your AI assistant to your Dataprius cloud storage: browse, search and read folders and files, upload and organize documents, transfer files of up to 2 GB through temporary links, and manage web users and their folder permissions.",
+  "author": {
+    "name": "Dataprius",
+    "email": "admin@dataprius.com",
+    "url": "https://dataprius.com"
+  },
+  "homepage": "https://dataprius.com",
+  "repository": "https://github.com/Dataprius/dataprius-mcp",
+  "license": "MIT",
+  "keywords": [
+    "dataprius",
+    "mcp",
+    "cloud-storage",
+    "files",
+    "documents",
+    "file-management",
+    "oauth"
+  ],
+  "mcpServers": "./mcp.json"
+}
