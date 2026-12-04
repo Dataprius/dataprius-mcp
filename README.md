@@ -23,12 +23,13 @@ Delete operations are marked as destructive, so the assistant asks for confirmat
 
 ## Setup
 
-1. Add the Dataprius connector from the directory, or as a custom connector with the URL `https://mcp.dataprius.com/mcp`.
-   (In Claude: **Plugins** → **Add custom connector**.)
+1. Add Dataprius:
+   - **Claude:** open the [Dataprius connector](https://claude.ai/directory/dataprius) in the connectors directory and add it. You can also add it as a custom connector with the URL `https://mcp.dataprius.com/mcp` (**Plugins** → **Add custom connector**).
+   - **ChatGPT:** open the [Dataprius plugin](https://chatgpt.com/plugins/plugin_asdk_app_6b104de8b2b08191a226eb2209187eb2) in the plugin directory and add it.
 2. The Dataprius page opens: enter your account's Client Id and Secret Key and click **Authorize**.
 3. You return to the conversation with the connector enabled.
 
-For other MCP clients, add a remote server with the same URL; the client starts the OAuth flow.
+For other MCP clients, add a remote server with the URL `https://mcp.dataprius.com/mcp`; the client starts the OAuth flow.
 
 ## Authentication
 
@@ -105,6 +106,13 @@ Privacy policy: [Dataprius legal notice and privacy policy](https://dataprius.co
 | "Too many requests" (429) | The Dataprius API limits requests per IP; wait a few minutes and retry. |
 | A folder or file is not found | Use `browse_folder` from the root (`0`) and navigate using the returned IDs. |
 | An upload or download link says it is not valid or has expired | Links last a few minutes and some are single-use. Ask the assistant for a new one. |
+
+## Also listed in
+
+- [Claude connectors directory](https://claude.ai/directory/dataprius)
+- [ChatGPT plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6b104de8b2b08191a226eb2209187eb2)
+- [Official MCP Registry](https://registry.modelcontextprotocol.io/?q=dataprius): `com.dataprius/mcp`
+- [Glama](https://glama.ai/mcp/connectors/com.dataprius/mcp) · [MCP.so](https://mcp.so/servers/dataprius-7157df) · [LobeHub](https://lobehub.com/mcp/dataprius)
 
 ## Related
 
