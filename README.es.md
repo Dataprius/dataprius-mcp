@@ -23,12 +23,13 @@ Las operaciones de eliminación están marcadas como destructivas, así que el a
 
 ## Cómo conectarlo
 
-1. Añade el conector Dataprius desde el directorio, o como conector personalizado con la URL `https://mcp.dataprius.com/mcp`.
-   (En Claude: **Plugins** → **Añadir conector personalizado**.)
+1. Añade Dataprius:
+   - **Claude:** abre el [conector Dataprius](https://claude.ai/directory/dataprius) en el directorio de conectores y añádelo. También puedes añadirlo como conector personalizado con la URL `https://mcp.dataprius.com/mcp` (**Plugins** → **Añadir conector personalizado**).
+   - **ChatGPT:** abre el [plugin Dataprius](https://chatgpt.com/plugins/plugin_asdk_app_6b104de8b2b08191a226eb2209187eb2) en el directorio de plugins y añádelo.
 2. Se abrirá la página de Dataprius: introduce el Client Id y la Secret Key de tu cuenta y pulsa **Autorizar**.
 3. Vuelves a la conversación con el conector activo.
 
-En otros clientes MCP, añade un servidor remoto con la misma URL; el cliente inicia el flujo OAuth.
+En otros clientes MCP, añade un servidor remoto con la URL `https://mcp.dataprius.com/mcp`; el cliente inicia el flujo OAuth.
 
 ## Autenticación
 
@@ -105,6 +106,13 @@ Política de privacidad: [Aviso legal y política de privacidad de Dataprius](ht
 | «Too many requests» (429) | La API de Dataprius limita las peticiones por IP; espera unos minutos y reintenta. |
 | No se encuentra una carpeta o archivo | Usa `browse_folder` desde la raíz (`0`) y navega con los IDs devueltos. |
 | Un enlace de subida o descarga dice que no es válido o que ha caducado | Los enlaces duran unos minutos y algunos son de un solo uso. Pide uno nuevo al asistente. |
+
+## También disponible en
+
+- [Directorio de conectores de Claude](https://claude.ai/directory/dataprius)
+- [Directorio de plugins de ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b104de8b2b08191a226eb2209187eb2)
+- [Registro oficial de MCP](https://registry.modelcontextprotocol.io/?q=dataprius): `com.dataprius/mcp`
+- [Glama](https://glama.ai/mcp/connectors/com.dataprius/mcp) · [MCP.so](https://mcp.so/servers/dataprius-7157df) · [LobeHub](https://lobehub.com/mcp/dataprius)
 
 ## Relacionado
 
