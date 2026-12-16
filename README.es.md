@@ -33,13 +33,13 @@ En otros clientes MCP, añade un servidor remoto con la URL `https://mcp.datapri
 
 ### Mistral (Le Chat)
 
-Mistral no detecta sola la forma de iniciar sesión, así que añade Dataprius como conector personalizado y rellena una vez los ajustes de OAuth:
+Mistral no detecta sola la forma de iniciar sesión, así que añade Dataprius como conector personalizado y rellena una vez los ajustes de OAuth. Hazlo desde la consola de Mistral Studio, en [console.mistral.ai/connectors](https://console.mistral.ai/connectors): en nuestras pruebas, la opción OAuth aparece deshabilitada en `chat.mistral.ai/connections` y no se puede seleccionar allí.
 
-1. En Mistral Studio, abre **Connectors** → **New connector** → **Custom connector**, deja **MCP** como protocolo y pon como servidor `https://mcp.dataprius.com/mcp`.
-2. En **Authentication**, elige **OAuth2.1** y activa **Advanced OAuth Settings**.
-3. Pulsa **Import**, pega el JSON de abajo y confirma. Rellena el flujo (**Authorization Code - Dynamic Registration (DCR)**) y las URL de autorización, token y registro.
-4. Escribe en **Resource URL** `https://mcp.dataprius.com/mcp` y comprueba que **Support PKCE (S256)** está activado.
-5. Pulsa **Create and connect**, introduce tu Client Id y Secret Key en la página de Dataprius y pulsa **Autorizar**.
+1. Abre [console.mistral.ai/connectors](https://console.mistral.ai/connectors) (**Conectores**) y pulsa **Nuevo conector** → **Añadir conector personalizado**. En **Protocolo** deja **MCP**, en **Servidor** pon `https://mcp.dataprius.com/mcp` y en **Título** pon `Dataprius`.
+2. En **Autenticación**, en **Método de autenticación**, elige **OAuth2.1** y activa **Configuración avanzada de OAuth**.
+3. Pulsa **Importar**, pega el JSON de abajo y confirma. Rellena las URL del emisor, de autorización, de token y de registro. Después, en **Flujo de OAuth**, comprueba que está seleccionada la opción de registro dinámico (*Authorization Code - Dynamic Registration (DCR)*) y **no** la que viene por defecto, *Código de autorización - Credenciales personalizadas*, que pide un ID de cliente.
+4. Escribe en **Resource URL** (URL del recurso) `https://mcp.dataprius.com/mcp` y comprueba que **Support PKCE (S256)** está activado.
+5. Pulsa **Crear y conectar**, introduce tu Client Id y Secret Key en la página de Dataprius y pulsa **Autorizar**.
 
 ```json
 {
