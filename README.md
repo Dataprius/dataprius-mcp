@@ -33,9 +33,9 @@ For other MCP clients, add a remote server with the URL `https://mcp.dataprius.c
 
 ### Mistral (Le Chat)
 
-Mistral does not detect the sign-in method automatically, so add Dataprius as a custom connector and fill in the OAuth settings once:
+Mistral does not detect the sign-in method automatically, so add Dataprius as a custom connector and fill in the OAuth settings once. Do it from the Mistral Studio console at [console.mistral.ai/connectors](https://console.mistral.ai/connectors): in our tests, the OAuth option is disabled on `chat.mistral.ai/connections` and cannot be selected there.
 
-1. In Mistral Studio, open **Connectors** → **New connector** → **Custom connector**, keep **MCP** as the protocol and set the server to `https://mcp.dataprius.com/mcp`.
+1. Open [console.mistral.ai/connectors](https://console.mistral.ai/connectors) and click **New connector** → **Add custom connector**, keep **MCP** as the protocol and set the server to `https://mcp.dataprius.com/mcp`.
 2. Under **Authentication**, choose **OAuth2.1** and turn on **Advanced OAuth Settings**.
 3. Click **Import**, paste the JSON below and confirm. It fills in the flow (**Authorization Code - Dynamic Registration (DCR)**) and the authorization, token and registration URLs.
 4. Set **Resource URL** to `https://mcp.dataprius.com/mcp` and make sure **Support PKCE (S256)** is on.
