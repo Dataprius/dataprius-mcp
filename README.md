@@ -31,6 +31,32 @@ Delete operations are marked as destructive, so the assistant asks for confirmat
 
 For other MCP clients, add a remote server with the URL `https://mcp.dataprius.com/mcp`; the client starts the OAuth flow.
 
+### Mistral (Le Chat)
+
+Mistral does not detect the sign-in method automatically, so add Dataprius as a custom connector and fill in the OAuth settings once:
+
+1. In Mistral Studio, open **Connectors** → **New connector** → **Custom connector**, keep **MCP** as the protocol and set the server to `https://mcp.dataprius.com/mcp`.
+2. Under **Authentication**, choose **OAuth2.1** and turn on **Advanced OAuth Settings**.
+3. Click **Import**, paste the JSON below and confirm. It fills in the flow (**Authorization Code - Dynamic Registration (DCR)**) and the authorization, token and registration URLs.
+4. Set **Resource URL** to `https://mcp.dataprius.com/mcp` and make sure **Support PKCE (S256)** is on.
+5. Click **Create and connect**, then enter your Client Id and Secret Key on the Dataprius page and click **Authorize**.
+
+```json
+{
+  "issuer": "https://mcp.dataprius.com/",
+  "authorization_endpoint": "https://mcp.dataprius.com/authorize",
+  "response_types_supported": ["code"],
+  "code_challenge_methods_supported": ["S256"],
+  "token_endpoint": "https://mcp.dataprius.com/token",
+  "token_endpoint_auth_methods_supported": ["client_secret_post", "none"],
+  "grant_types_supported": ["authorization_code", "refresh_token"],
+  "scopes_supported": ["dataprius"],
+  "revocation_endpoint": "https://mcp.dataprius.com/revoke",
+  "revocation_endpoint_auth_methods_supported": ["client_secret_post"],
+  "registration_endpoint": "https://mcp.dataprius.com/register"
+}
+```
+
 ## Authentication
 
 OAuth 2.1. You need a Dataprius account and its API keys (Client Id and Secret Key), available in Dataprius Desktop. More information: [Get API Keys](https://dataprius.com/en/api-developers-zone-version-2-0.html).
